@@ -54,6 +54,14 @@ def main():
                 print("Game Over!")
                 sys.exit()  # Exit the game if the player is hit by an asteroid
         
+        for shot in shots:
+            for asteroid in asteroids:
+                # Check for collisions between shots and asteroids
+                if shot.collides_with(asteroid):
+                    log_event("asteroid_shot")
+                    asteroid.kill()  # Remove the asteroid from the game
+                    shot.kill()  # Remove the shot from the game
+        
         screen.fill("black") # Clear the screen with black color
         
         for sprite in drawable:
