@@ -7,6 +7,7 @@ from asteroidfield import AsteroidField
 from constants import SCREEN_HEIGHT, SCREEN_WIDTH
 from logger import log_event, log_state
 from player import Player
+from shot import Shot
 
 
 def main():
@@ -20,10 +21,13 @@ def main():
     updatable = pygame.sprite.Group() # Create a group for updatable sprites
     drawable = pygame.sprite.Group() # Create a group for drawable sprites
     asteroids = pygame.sprite.Group() # Create a group for asteroids
+    shots = pygame.sprite.Group() # Create a group for shots
 
     Player.containers = (updatable, drawable) # Set the containers for the Player class
     Asteroid.containers = (asteroids, updatable, drawable) # Set the containers for the Asteroid class
     AsteroidField.containers = (updatable) # Set the containers for the AsteroidField class
+    Shot.containers = (shots, updatable, drawable) # Set the containers for the Shot class
+    
     
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
     AsteroidField()
