@@ -27,6 +27,9 @@ def main():
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return  # Exit the main function to quit the game
+        
+        player.update(dt) # Update the player
+        
         screen.fill("black") # Clear the screen with black color
         
         player.draw(screen) # Draw the player
@@ -35,6 +38,8 @@ def main():
     
         # Cap framerate at 60 FPS and get elapsed time in seconds
         dt = clock.tick(60) / 1000.0 # Update the delta time
+        
+        
         
 if __name__ == "__main__":
     main()
