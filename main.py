@@ -12,6 +12,11 @@ def main():
 
     pygame.init() # Initialize pygame
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+
+    updatable = pygame.sprite.Group() # Create a group for updatable sprites
+    drawable = pygame.sprite.Group() # Create a group for drawable sprites
+
+    Player.containers = (updatable, drawable) # Set the containers for the Player class
     
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
     
@@ -28,11 +33,12 @@ def main():
             if event.type == pygame.QUIT:
                 return  # Exit the main function to quit the game
         
-        player.update(dt) # Update the player
+        updatable.update(dt) # Update all updatable sprites
         
         screen.fill("black") # Clear the screen with black color
         
-        player.draw(screen) # Draw the player
+        for sprite in drawable:
+            sprite.draw(screen) # Draw all drawable sprites
         
         pygame.display.flip() # Update the display
     
