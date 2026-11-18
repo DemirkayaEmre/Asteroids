@@ -1,9 +1,11 @@
+import sys
+
 import pygame
 
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
 from constants import SCREEN_HEIGHT, SCREEN_WIDTH
-from logger import log_state
+from logger import log_event, log_state
 from player import Player
 
 
@@ -23,7 +25,7 @@ def main():
     Asteroid.containers = (asteroids, updatable, drawable) # Set the containers for the Asteroid class
     AsteroidField.containers = (updatable) # Set the containers for the AsteroidField class
     
-    Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
+    player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
     AsteroidField()
     
     clock = pygame.time.Clock() # Create a clock to manage the FPS
@@ -40,6 +42,13 @@ def main():
                 return  # Exit the main function to quit the game
         
         updatable.update(dt) # Update all updatable sprites
+        
+        for asteroid in asteroids:
+            # Check for collisions between asteroids and the player
+            if asteroid.collides_with(player):
+                log_event("player_hit")
+                print("Game Over!")
+                sys.exit()  # Exit the game if the player is hit by an asteroid
         
         screen.fill("black") # Clear the screen with black color
         
