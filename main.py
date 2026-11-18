@@ -2,6 +2,7 @@ import pygame
 
 from constants import SCREEN_HEIGHT, SCREEN_WIDTH
 from logger import log_state
+from player import Player
 
 
 def main():
@@ -11,6 +12,8 @@ def main():
 
     pygame.init() # Initialize pygame
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+    
+    player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
     
     clock = pygame.time.Clock() # Create a clock to manage the FPS
     dt = 0.0 # Delta time between frames
@@ -25,12 +28,13 @@ def main():
             if event.type == pygame.QUIT:
                 return  # Exit the main function to quit the game
         screen.fill("black") # Clear the screen with black color
+        
+        player.draw(screen) # Draw the player
+        
         pygame.display.flip() # Update the display
     
         # Cap framerate at 60 FPS and get elapsed time in seconds
         dt = clock.tick(60) / 1000.0 # Update the delta time
-        
-        print(f"{dt}")
         
 if __name__ == "__main__":
     main()
